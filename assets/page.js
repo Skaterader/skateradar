@@ -56,5 +56,10 @@
       b.addEventListener("click", function () { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); applyFilters(); });
     });
     setLang(l);
+    document.querySelectorAll(".plist a[data-slug]").forEach(function (a) {
+      var pin = document.querySelector('.kmap .pin[data-slug="' + a.getAttribute("data-slug") + '"]'); if (!pin) return;
+      ["mouseenter", "focus"].forEach(function (e) { a.addEventListener(e, function () { pin.classList.add("hot"); }); });
+      ["mouseleave", "blur"].forEach(function (e) { a.addEventListener(e, function () { pin.classList.remove("hot"); }); });
+    });
   });
 })();

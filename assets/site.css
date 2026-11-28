@@ -107,3 +107,17 @@ footer .src { flex-basis: 100%; }
   .days { gap: 4px; } .day { padding: 8px 0; border-radius: 8px; }
   .day .d { font-size: 15px; } .day .t { font-size: 10px; letter-spacing: -0.03em; }
 }
+
+/* area pages */
+h1 .count { font-family: var(--mono); color: var(--orange); font-size: 0.6em; }
+main.wrap.wide { max-width: 1100px; }
+.area-body { display: flex; gap: 24px; align-items: flex-start; margin-top: 32px; }
+.area-body .plist { flex: 999 1 460px; min-width: 0; grid-template-columns: 1fr; }
+.area-map { flex: 1 1 260px; min-width: 0; margin: 0; position: sticky; top: 88px; }
+.area-map figcaption { margin-top: 8px; font-size: 10px; color: var(--muted); }
+.kmap { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--black); border: 1px solid var(--border); }
+.kmap .land path { fill: #151515; stroke: #2c2c2e; stroke-width: 1; }
+.kmap .pin circle { fill: var(--orange); stroke: var(--black); stroke-width: 3; }
+.kmap .pin.hot circle, .kmap .pin:hover circle, .kmap .pin:focus circle { r: 15; fill: #fff; }
+.others { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 40px 0 0; font-family: var(--mono); font-size: 12px; }
+@media (max-width: 760px) { .area-body { flex-direction: column-reverse; } .area-map { position: static; width: 100%; } }

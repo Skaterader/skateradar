@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://skateradar.app/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://skateradar.app/area/tokyo-23/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://skateradar.app/area/tama/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://skateradar.app/area/kanagawa/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://skateradar.app/area/saitama/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://skateradar.app/parks/komazawa-olympic-park-skatepark/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://skateradar.app/parks/miyashita-park-skatepark/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://skateradar.app/parks/ariake-skateboard-park/</loc><lastmod>2026-11-28</lastmod></url>
