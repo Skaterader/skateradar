@@ -122,3 +122,28 @@ main.wrap.wide { max-width: 1100px; }
 .others { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 40px 0 0; font-family: var(--mono); font-size: 12px; }
 @media (max-width: 760px) { .area-body { flex-direction: column-reverse; } .area-map { position: static; width: 100%; } }
 .chips li.soon { background: rgba(255,107,0,0.15); border-color: transparent; color: var(--orange); }
+
+/* lab */
+.lab section { margin: 40px 0 0; }
+.lab .note { margin: 0 0 14px; line-height: 1.8; }
+.lab pre { font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--text); background: var(--card); border: 1px solid var(--border);
+           border-radius: 10px; padding: 16px 18px; margin: 0 0 16px; overflow-x: auto; white-space: pre; }
+.lab-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.lab-list li { border-bottom: 1px solid var(--border); }
+.lab-list a, .lab-list li.soon { display: flex; flex-direction: column; gap: 4px; padding: 18px 0; color: var(--text); }
+.lab-list a:hover .n { color: var(--orange); }
+.lab-list .n { font-size: 17px; font-weight: 700; }
+.lab-list .d { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.lab-list li.soon .n::after { content: " · coming"; font-family: var(--mono); font-size: 11px; color: var(--orange); font-weight: 400; }
+.lab-list li.soon { opacity: .75; }
+.lab .kvwrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+.lab table.kv { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.6; }
+.lab table.kv th, .lab table.kv td { text-align: left; vertical-align: top; padding: 9px 14px; border-bottom: 1px solid var(--border); }
+.lab table.kv tr:last-child th, .lab table.kv tr:last-child td { border-bottom: 0; }
+.lab table.kv th { font-family: var(--mono); font-weight: 700; color: var(--orange); white-space: nowrap; }
+.lab table.kv td { color: var(--text); }
+.lab table.kv td.v { font-family: var(--mono); color: var(--muted); font-size: 12px; }
+.lab table.kv td.v:empty { padding: 0; }
+.lab table.kv tr.sub th { padding-left: 30px; font-weight: 400; }
+@media (max-width: 600px) { .lab table.kv, .lab table.kv tbody, .lab table.kv tr { display: block; } .lab table.kv th, .lab table.kv td { display: block; border: 0; padding: 2px 14px; }
+  .lab table.kv tr { padding: 10px 0; border-bottom: 1px solid var(--border); } .lab table.kv tr:last-child { border-bottom: 0; } .lab table.kv tr.sub th { padding-left: 14px; } }
