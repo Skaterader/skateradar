@@ -121,3 +121,4 @@ main.wrap.wide { max-width: 1100px; }
 .kmap .pin.hot circle, .kmap .pin:hover circle, .kmap .pin:focus circle { r: 15; fill: #fff; }
 .others { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 40px 0 0; font-family: var(--mono); font-size: 12px; }
 @media (max-width: 760px) { .area-body { flex-direction: column-reverse; } .area-map { position: static; width: 100%; } }
+.chips li.soon { background: rgba(255,107,0,0.15); border-color: transparent; color: var(--orange); }

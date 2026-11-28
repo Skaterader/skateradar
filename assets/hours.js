@@ -38,6 +38,11 @@
       c = h.closed[i];
       if (c.type === "span" && inSpan(x, c.from, c.to)) return null;
       if (c.type === "weekly" && !suspended && matches(function (y) { return y.w === c.weekday; }, c.shift)) return null;
+      if (c.type === "monthDay") {
+        var t = mk(x.y, x.m, c.day);
+        if (c.nextWeekday) { while (t.w === 1 || t.w === 7 || holiday(t)) t = add(t, 1); }
+        if (t.y === x.y && t.m === x.m && t.d === x.d) return null;
+      }
       if (c.type === "nth" && !suspended && matches(function (y) { return y.w === c.weekday && c.nth.indexOf(Math.floor((y.d - 1) / 7) + 1) >= 0; }, c.shift)) return null;
     }
     var b;
