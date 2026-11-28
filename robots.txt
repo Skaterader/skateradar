@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skateradar.app/sitemap.xml
