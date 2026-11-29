@@ -1,4 +1,4 @@
-/* Skate Radar — opening hours (same rules as the iOS app's ParkHours, Park.swift v6). All dates in Tokyo time. */
+/* Skate Radar — opening hours (same rules as the iOS app's ParkHours, Park.swift v7). All dates in Tokyo time. */
 (function (g) {
   "use strict";
   // Date helpers on plain {y,m,d} in Tokyo; weekday 1=Sun..7=Sat
@@ -55,7 +55,8 @@
     }
     return b;
   }
-  function isCheck(h, x) { return h.checkWeekdays.length > 0 && !holiday(x) && h.checkWeekdays.indexOf(x.w) >= 0; }
-  g.SRHours = { mk: mk, add: add, iso: iso, todayTokyo: todayTokyo, holiday: holiday, rangeOn: rangeOn, isCheck: isCheck };
+  function checkNote(h, x) { var s = iso(x), c = h.checkDates || []; for (var i = 0; i < c.length; i++) if (c[i].date === s) return c[i]; return null; }
+  function isCheck(h, x) { return !!checkNote(h, x) || (h.checkWeekdays.length > 0 && !holiday(x) && h.checkWeekdays.indexOf(x.w) >= 0); }
+  g.SRHours = { mk: mk, add: add, iso: iso, todayTokyo: todayTokyo, holiday: holiday, rangeOn: rangeOn, isCheck: isCheck, checkNote: checkNote };
   if (typeof module !== "undefined") module.exports = g.SRHours;
 })(typeof window !== "undefined" ? window : globalThis);
