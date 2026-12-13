@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>路面乾燥の計算方法 | Tokyo Skate Radar</title>
-<meta name="description" content="雨上がりにスケートパークの路面がいつ乾くかを、Tokyo Skate Radarがどう計算しているか。FAO-56ペンマン・モンテース式による蒸発量と、パークごとの屋根・排水・日当たり・路面の条件から推定しています。">
+<meta name="description" content="雨上がりにスケートパークの路面がいつ乾くかを、Tokyo Skate Radarがどう計算しているか。1時間ごとの天気と予報、FAO-56ペンマン・モンテース式による蒸発量、パークごとの屋根・排水・日当たり・路面の条件から推定しています。">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -470,19 +470,20 @@
     <span data-lang="en">How drying is <em>calculated</em></span>
   </h2>
   <div class="feature-desc" style="margin-bottom:32px;">
-    <span data-lang="ja">雨が止んだあと、路面に残った水が蒸発しきるまでの時間を、気象データとパークごとの条件から推定しています。気象データはOpen-Meteoから1時間ごとに取得しています。</span>
-    <span data-lang="en">We estimate how long the water left on a park's surface takes to evaporate, from weather data and each park's conditions. Weather data comes hourly from Open-Meteo.</span>
+    <span data-lang="ja">路面に残った水が蒸発しきるまでの時間を、1時間ごとの気象データとパークごとの条件から推定しています。気象データはOpen-Meteoから、過去24時間の実績とこの先8時間の予報を取得しています。</span>
+    <span data-lang="en">We estimate how long the water left on a park's surface takes to evaporate, from hourly weather data and each park's conditions. Weather comes from Open-Meteo: the past 24 hours plus an 8-hour forecast.</span>
   </div>
 
   <div class="model-step">
-    <h3><span class="num">01</span><span data-lang="ja" class="inline">雨の履歴を調べる</span><span data-lang="en" class="inline">Read the rain history</span></h3>
-    <p><span data-lang="ja">過去24時間の1時間ごとの降水量から、直近に続いた雨の合計 P（mm）と、雨が止んでからの経過時間 t（分）を求めます。降水量は1時間ごとの集計なので、雨が止んだのはその1時間の中ほどと仮定しています。今も 0.1mm 以上降っている場合は「雨」と表示します。</span><span data-lang="en">From hourly rainfall over the past 24 hours we take the total of the most recent rain spell, P (mm), and the minutes since it stopped, t. Because rainfall is reported per hour, we assume the rain ended mid-hour. If it is still raining (0.1 mm or more), the park shows "Raining".</span></p>
+    <h3><span class="num">01</span><span data-lang="ja" class="inline">1時間ごとの天気を読む</span><span data-lang="en" class="inline">Read the weather hour by hour</span></h3>
+    <p><span data-lang="ja">過去24時間とこの先8時間について、1時間ごとの降水量・気温・湿度・風速・日射量を使います。今も 0.1mm 以上降っている場合は「雨」と表示します（屋根が全面のパークを除く）。</span><span data-lang="en">For the past 24 hours and the next 8, we use hourly rainfall, temperature, humidity, wind speed and solar radiation. If it is raining now (0.1 mm or more), the park shows "Raining" (except fully covered parks).</span></p>
   </div>
 
   <div class="model-step">
-    <h3><span class="num">02</span><span data-lang="ja" class="inline">路面に残る水の量</span><span data-lang="en" class="inline">Water left on the surface</span></h3>
-    <p><span data-lang="ja">雨の大半は排水で流れ去り、路面に残るのは薄い水膜と水たまりだけです。そこで、路面に残る水の量 W に上限を設けています。</span><span data-lang="en">Most rain drains away; only a thin film and puddles stay on the surface. So the remaining water W is capped.</span></p>
-    <div class="formula">W = min( P × r ,  Wmax )</div>
+    <h3><span class="num">02</span><span data-lang="ja" class="inline">路面の水を1時間ずつ足し引きする</span><span data-lang="en" class="inline">Track the water on the surface, hour by hour</span></h3>
+    <p><span data-lang="ja">雨の大半は排水で流れ去り、路面に残るのは薄い水膜と水たまりだけです。そこで1時間ごとに、降った雨を足して上限 Wmax で頭打ちにし、その1時間に蒸発した分を引きます。今の時間の途中までは、経過した割合で按分します。</span><span data-lang="en">Most rain drains away; only a thin film and puddles stay on the surface. Each hour we add the rain, cap it at Wmax, and subtract what evaporated in that hour. The current, unfinished hour is counted in proportion to the time elapsed.</span></p>
+    <div class="formula">W_h = max( 0 , min( W_(h−1) + P_h × r , Wmax ) − E'_h )   [mm]</div>
+    <p><span data-lang="ja">P_h はその1時間の降水量（mm）、E'_h はその1時間の蒸発量（03）です。</span><span data-lang="en">P_h is that hour's rainfall (mm) and E'_h that hour's evaporation (step 03).</span></p>
     <div class="table-wrap"><table>
       <tr><th><span data-lang="ja">屋根</span><span data-lang="en">Roof</span></th><th>r</th><th><span data-lang="ja">排水</span><span data-lang="en">Drainage</span></th><th>Wmax</th></tr>
       <tr><td><span data-lang="ja">なし</span><span data-lang="en">None</span></td><td>1.0</td><td><span data-lang="ja">良好</span><span data-lang="en">Good</span></td><td>1.0 mm</td></tr>
@@ -494,7 +495,7 @@
 
   <div class="model-step">
     <h3><span class="num">03</span><span data-lang="ja" class="inline">蒸発の速さ</span><span data-lang="en" class="inline">Evaporation rate</span></h3>
-    <p><span data-lang="ja">国連食糧農業機関（FAO）が定めたペンマン・モンテース式（1時間版）をもとに、1時間あたりに蒸発する水の量 E（mm/h）を計算します。</span><span data-lang="en">We use the hourly FAO-56 Penman–Monteith equation to compute the evaporation rate E (mm/h).</span></p>
+    <p><span data-lang="ja">国連食糧農業機関（FAO）が定めたペンマン・モンテース式（1時間版）をもとに、1時間ごとに蒸発する水の量 E（mm/h）を計算します。</span><span data-lang="en">We use the hourly FAO-56 Penman–Monteith equation to compute the evaporation rate E (mm/h) for each hour.</span></p>
     <div class="formula">E = [ 0.408·Δ·Rn + γ·(37 / (T + 273))·u₂·(es − ea) ]
     / [ Δ + γ·(1 + 0.34·u₂) ]
 
@@ -515,13 +516,18 @@ E' = max( E × k_surface , 0.05 )                 [mm/h]</div>
       <tr><td></td><td></td><td><span data-lang="ja">石</span><span data-lang="en">Stone</span></td><td>0.85</td></tr>
       <tr><td></td><td></td><td><span data-lang="ja">金属</span><span data-lang="en">Metal</span></td><td>1.3</td></tr>
     </table></div>
+    <p><strong><span data-lang="ja">夜露ガード</span><span data-lang="en">Dew guard</span></strong><br><span data-lang="ja">日射がなく、気温と露点の差が1.5°C未満の時間は、路面に露が降りやすいため、その1時間の蒸発量を0とします（下限0.05mm/hも使いません）。露点 Td は気温と湿度から求めます。</span><span data-lang="en">When there is no sunlight and the air is within 1.5 °C of its dew point, dew tends to form, so that hour's evaporation is set to 0 (the 0.05 mm/h floor does not apply). The dew point Td is derived from temperature and humidity.</span></p>
+    <div class="formula">g  = ln( RH / 100 ) + 17.27·T / (T + 237.3)
+Td = 237.3·g / (17.27 − g)                       [°C]
+
+Rs = 0  and  T − Td < 1.5   →   E'_h = 0</div>
   </div>
 
   <div class="model-step">
     <h3><span class="num">04</span><span data-lang="ja" class="inline">乾くまでの時間と表示</span><span data-lang="en" class="inline">Time to dry and status</span></h3>
-    <div class="formula">T_dry = W / E' × 60                [min]
-remaining = max( 0 , T_dry − t )   [min]
-S = min( 1 , t / T_dry )</div>
+    <p><span data-lang="ja">今の水の量 W_now から、予報の天気で同じ計算を1時間ずつ先へ進め、W が0になるまでの時間を「残り時間」とします。予報の途中で雨が降れば、その分も足します。路面の状態 S は、最後に濡れてからいちばん多かった水の量 W_peak と比べて決めます。</span><span data-lang="en">Starting from the current water W_now, we run the same calculation forward hour by hour on the forecast; the time until W reaches 0 is the remaining time. Forecast rain is added along the way. The status S compares W_now with W_peak, the most water since the surface last got wet.</span></p>
+    <div class="formula">S = 1 − W_now / W_peak
+remaining = t( W = 0 ) − now                     [min]</div>
     <div class="table-wrap"><table>
       <tr><th>S</th><th><span data-lang="ja">表示</span><span data-lang="en">Status</span></th></tr>
       <tr><td>≥ 0.95</td><td><span data-lang="ja">滑れる（バッジは非表示）</span><span data-lang="en">Skatable (badge hidden)</span></td></tr>
@@ -529,12 +535,12 @@ S = min( 1 , t / T_dry )</div>
       <tr><td>≥ 0.40</td><td><span data-lang="ja">乾燥中</span><span data-lang="en">Drying</span></td></tr>
       <tr><td>&lt; 0.40</td><td><span data-lang="ja">濡れている</span><span data-lang="en">Wet</span></td></tr>
     </table></div>
-    <p class="note"><span data-lang="ja">残りが6時間以上のときは、時間を出さずに「半日以上」と表示します。</span><span data-lang="en">When more than 6 hours remain, we show "6+ hr" instead of an exact time.</span></p>
+    <p class="note"><span data-lang="ja">残りが6時間以上のとき、または予報の範囲（8時間）で乾かないときは、時間を出さずに「6時間以上」と表示します。</span><span data-lang="en">When 6 hours or more remain, or the surface doesn't dry within the forecast window (8 hours), we show "6+ hr" instead of an exact time.</span></p>
   </div>
 
   <div class="model-step">
     <h3><span class="num">05</span><span data-lang="ja" class="inline">この推定の限界</span><span data-lang="en" class="inline">Limitations</span></h3>
-    <p><span data-lang="ja">今の天気がこの先も続くと仮定して計算しているため、夜は長めに、日が昇ったあとは実際より遅めに出ることがあります。水たまりや部分的な日陰など、パークの中での差は反映できません。係数は暫定値で、雨上がりの現地観測をもとに調整を続けています。</span><span data-lang="en">The calculation assumes current weather continues, so it tends to run long at night and slow after sunrise. Puddles and partial shade within a park aren't captured. Coefficients are provisional and are being tuned with on-site observations after rain.</span></p>
+    <p><span data-lang="ja">残り時間は予報をもとにしているため、予報が外れると（特に急なにわか雨や、晴れ・曇りの読み違い）実際とずれます。気象データはパーク周辺の1時間単位の値で、水たまりや部分的な日陰など、パークの中での差は反映できません。夜露の判定は気温と露点の差による簡易的なものです。係数は暫定値で、雨上がりの現地観測をもとに調整を続けています。</span><span data-lang="en">Remaining time relies on the forecast, so it drifts when the forecast misses — sudden showers, or sun versus cloud. Weather values are hourly figures for the area around each park, so puddles and partial shade within a park aren't captured. Dew detection is a simple temperature–dew point check. Coefficients are provisional and are being tuned with on-site observations after rain.</span></p>
     <p class="note">References: Allen, R.G. et al. (1998) FAO Irrigation and Drainage Paper 56 · US EPA Storm Water Management Model (SWMM) · Weather data by Open-Meteo.com (CC BY 4.0)</p>
   </div>
 </section>
