@@ -27,6 +27,7 @@
   function rangeOn(h, x) {
     var s = iso(x), i, c;
     for (i = 0; i < (h.closedDates || []).length; i++) { c = h.closedDates[i]; if (c.from <= s && s <= c.to) return null; }
+    for (i = 0; i < (h.dateHours || []).length; i++) { c = h.dateHours[i]; if (c.date === s) return [c.open, c.close]; }
     var suspended = h.noClosure.some(function (p) { return inSpan(x, p.from, p.to); });
     function shiftHol(y) { return holiday(y) || h.shiftExtra.some(function (e) { return e[0] === y.m && e[1] === y.d; }); }
     function matches(base, shift) {
