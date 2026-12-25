@@ -57,7 +57,7 @@
     return b;
   }
   function checkNote(h, x) { var s = iso(x), c = h.checkDates || []; for (var i = 0; i < c.length; i++) if (c[i].date === s) return c[i]; return null; }
-  function isCheck(h, x) { return !!checkNote(h, x) || (h.checkWeekdays.length > 0 && !holiday(x) && h.checkWeekdays.indexOf(x.w) >= 0); }
+  function isCheck(h, x) { var s = iso(x), dh = h.dateHours || []; for (var i = 0; i < dh.length; i++) if (dh[i].date === s) return false; return !!checkNote(h, x) || (h.checkWeekdays.length > 0 && !holiday(x) && h.checkWeekdays.indexOf(x.w) >= 0); }
   g.SRHours = { mk: mk, add: add, iso: iso, todayTokyo: todayTokyo, holiday: holiday, rangeOn: rangeOn, isCheck: isCheck, checkNote: checkNote };
   if (typeof module !== "undefined") module.exports = g.SRHours;
 })(typeof window !== "undefined" ? window : globalThis);
